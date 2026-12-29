@@ -4,153 +4,248 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bazar da Mudança</title>
-<meta name="description" content="Tudo à venda antes da mudança. Reserve pelo site.">
+<meta name="description" content="Tô de mudança pra Pernambuco e tudo o que não vai comigo está à venda. Reserve pelo WhatsApp ou garanta com um Pix.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf8f4; --surface:#fff; --ink:#1f1d1a; --muted:#6f6a62; --line:#e7e2d9;
-  --accent:#2f5d50; --accent-ink:#fff; --accent-soft:#e6efeb;
-  --warn:#9a5b13; --warn-soft:#fbefdc; --sold:#8a8580; --sold-soft:#efedea;
-  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --azul:#12348f; --azul-fundo:#0c2466; --vermelho:#e4252f; --amarelo:#ffc81a; --verde:#0b9a55;
+  --tinta:#0f1f4d; --papel:#fff; --neutro:#f3f5fb; --cinza:#5d6789; --linha:#d5dbee;
+  --vendido:#8b90a3; --vendido-fundo:#eceef4;
+  --raio:16px;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 28px}
-h1{font:600 clamp(34px,6vw,54px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
-.sub{color:var(--muted);max-width:620px;margin:0;font-size:17px}
-.notice{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:28px 0 0;font-size:14.5px}
-.notice svg{flex:none;margin-top:2px;color:var(--accent)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:32px 0 18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.toggle{flex-direction:row;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
-.count{font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-bottom:64px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ph{position:relative;aspect-ratio:1/1;background:#eee9e0;overflow:hidden}
+[hidden]{display:none!important}
+body{background:var(--papel);color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+
+/* faixa de urgência */
+.urgente{position:sticky;top:0;z-index:5;background:var(--amarelo);color:var(--tinta);border-bottom:3px solid var(--tinta);font-weight:700}
+.urgente .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;padding-top:9px;padding-bottom:9px;text-align:center;font-size:15px}
+.urgente .dias{background:var(--vermelho);color:#fff;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.urgente .resto{font-weight:500}
+
+/* abertura */
+.topo{background:var(--azul);color:#fff;overflow:hidden;position:relative}
+.topo .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding-top:52px;padding-bottom:56px}
+h1{font:400 clamp(40px,8.2vw,92px)/.95 "Bowlby One",Impact,sans-serif;margin:0 0 18px;letter-spacing:.005em;text-wrap:balance}
+.sub{max-width:560px;margin:0;font-size:18px;color:#dfe6ff}
+.sombrinha{width:clamp(150px,26vw,300px);height:auto;flex:none;transform-origin:50% 44%;animation:gira 1.4s cubic-bezier(.2,.9,.25,1) both}
+@keyframes gira{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.listras{display:block;height:18px;background:linear-gradient(var(--vermelho) 0 33.3%,var(--amarelo) 33.3% 66.6%,var(--verde) 66.6%)}
+
+/* condições */
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--tinta);border-radius:var(--raio);margin:28px 0 8px;overflow:hidden}
+.cond div{padding:16px 18px;border-left:3px solid var(--tinta);font-size:15px}
+.cond div:first-child{border-left:0}
+.cond strong{display:block;font:400 19px/1.15 "Bowlby One",sans-serif;margin-bottom:4px}
+.cond .c1 strong{color:var(--vermelho)} .cond .c2 strong{color:var(--azul)} .cond .c3 strong{color:var(--verde)}
+
+/* filtros */
+.filtros{display:flex;flex-direction:column;gap:12px;margin:26px 0 6px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.linha>span{font-weight:700;font-size:14px;min-width:78px}
+.chip{border:2px solid var(--tinta);background:#fff;color:var(--tinta);border-radius:999px;padding:6px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
+.linha.fim{justify-content:space-between;margin-top:2px}
+select{font:600 14px Figtree,sans-serif;color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:7px 10px;background:#fff}
+.toggle{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--azul)}
+.count{font-size:14px;color:var(--cinza);margin:0}
+
+/* categorias e cartões */
+.cat{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--tinta);padding-bottom:8px}
+.cat h2{font:400 clamp(22px,3.4vw,30px)/1.1 "Bowlby One",sans-serif;margin:0}
+.cat small{color:var(--cinza);font-size:14px;font-weight:600}
+.cat i{width:18px;height:18px;border-radius:50%;flex:none;align-self:center;background:var(--cor)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+#lista{padding-bottom:64px}
+.card{background:#fff;border:2px solid var(--tinta);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--cor,var(--tinta))}
+.ph{position:relative;aspect-ratio:1/1;background:var(--neutro);overflow:hidden;border-bottom:2px solid var(--tinta)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.badge{position:absolute;top:12px;left:12px;font:600 12px Inter,sans-serif;letter-spacing:.02em;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-.badge.res{background:var(--warn-soft);color:var(--warn)}
-.badge.sold{background:var(--sold-soft);color:var(--sold)}
-.card.is-sold .ph img{filter:grayscale(1);opacity:.55}
-.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.name{font-weight:600;font-size:16.5px;margin:0}
-.price{font:600 20px Fraunces,Georgia,serif}
-.price.soft{font:600 15px Inter,sans-serif;color:var(--accent)}
-.meta{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
-.btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--accent);color:var(--accent-ink);width:100%}
-.btn.alt{background:var(--warn-soft);color:var(--warn)}
-.btn[disabled]{background:var(--sold-soft);color:var(--sold);cursor:not-allowed}
-.card .btn{margin-top:auto}
+.badge{position:absolute;top:10px;left:10px;font:700 12.5px Figtree,sans-serif;padding:4px 10px;border-radius:999px;background:var(--verde);color:#fff}
+.badge.res{background:var(--amarelo);color:var(--tinta)}
+.badge.sold{background:var(--vendido);color:#fff}
+.badge.inline{position:static;display:inline-block}
+.card.is-sold{border-color:var(--vendido);cursor:default}
+.card.is-sold .ph{border-color:var(--vendido)}
+.card.is-sold .ph img{filter:grayscale(1);opacity:.5}
+.card.is-sold:hover{transform:none;box-shadow:none}
+.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:700;font-size:16px;line-height:1.3;margin:0}
+.price{font:400 24px/1.1 "Bowlby One",sans-serif;margin-top:4px}
+.price.soft{font:700 16px Figtree,sans-serif;color:var(--azul)}
+.de{font-size:13px;color:var(--cinza);text-decoration:line-through}
+.parc{font-size:13.5px;font-weight:700;color:var(--verde)}
+.meta{font-size:13px;color:var(--cinza)}
 .card .spacer{flex:1;min-height:8px}
-.state{padding:60px 0;text-align:center;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13.5px}
+.btn{appearance:none;border:2px solid var(--tinta);border-radius:12px;padding:11px 14px;font:700 15px Figtree,sans-serif;cursor:pointer;background:var(--azul);color:#fff;width:100%;text-align:center;text-decoration:none;display:block}
+.btn.zap{background:#128c4a}
+.btn.pix{background:var(--vermelho)}
+.btn.alt{background:var(--amarelo);color:var(--tinta)}
+.btn.claro{background:#fff;color:var(--tinta)}
+.btn[disabled]{background:var(--vendido-fundo);color:var(--vendido);border-color:var(--vendido);cursor:not-allowed}
+.state{padding:60px 0;text-align:center;color:var(--cinza)}
+footer{background:var(--azul-fundo);color:#cfd8f7;padding:26px 0 40px;font-size:14px}
 
 /* modal */
-dialog{border:0;padding:0;border-radius:18px;max-width:880px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(25,22,18,.55)}
-.m{display:grid;grid-template-columns:1.05fr 1fr}
-.m-media{background:#eee9e0;position:relative;min-height:460px}
+dialog{border:3px solid var(--tinta);padding:0;border-radius:20px;max-width:900px;width:calc(100% - 32px);background:#fff;color:var(--tinta)}
+dialog::backdrop{background:rgba(12,36,102,.7)}
+.m{display:grid;grid-template-columns:1fr 1fr}
+.m-media{background:var(--neutro);position:relative;min-height:480px}
 .m-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .thumbs{position:absolute;bottom:12px;left:12px;display:flex;gap:6px}
-.thumbs button{width:44px;height:44px;border-radius:8px;border:2px solid #fff;padding:0;overflow:hidden;cursor:pointer;opacity:.75;background:#ddd}
-.thumbs button[aria-current=true]{opacity:1;border-color:var(--accent)}
+.thumbs button{width:46px;height:46px;border-radius:8px;border:2px solid #fff;padding:0;overflow:hidden;cursor:pointer;opacity:.75;background:#ddd}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--amarelo)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.m-info{padding:28px 26px;display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow:auto}
-.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer;z-index:2}
-.m-info h2{font:600 26px/1.15 Fraunces,Georgia,serif;margin:0}
-.desc{margin:0;color:var(--ink)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0;font-size:14px}
-dt{color:var(--muted)} dd{margin:0}
-form{display:flex;flex-direction:column;gap:10px;margin-top:8px;border-top:1px solid var(--line);padding-top:16px}
-form h3{margin:0;font-size:15px}
-label{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:4px;min-width:0}
-.toggle input{width:auto}
-.inline{position:static;display:inline-block}
-input,textarea{min-width:0;width:100%;font:15px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.m-info{padding:26px 24px;display:flex;flex-direction:column;gap:10px;max-height:88vh;overflow:auto}
+.close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:2px solid var(--tinta);background:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.m-info h2{font:700 24px/1.2 Figtree,sans-serif;margin:0}
+.desc{margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:4px 0;font-size:14px}
+dt{color:var(--cinza)} dd{margin:0}
+.acoes{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pixbox{border:2px solid var(--tinta);border-radius:14px;padding:14px 16px;background:#fff8dc;display:flex;flex-direction:column;gap:10px}
+.pixbox ol{margin:0;padding-left:20px;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.chave{display:flex;gap:8px;align-items:stretch}
+.chave code{flex:1;min-width:0;font:600 13.5px ui-monospace,Menlo,monospace;background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:9px 10px;overflow-wrap:anywhere}
+.chave button{flex:none;width:auto;padding:8px 12px;font-size:14px}
+details{border-top:2px solid var(--linha);padding-top:12px;margin-top:4px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:4px;min-width:0}
+input,textarea{min-width:0;width:100%;font:15px Figtree,sans-serif;padding:10px 12px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta)}
 textarea{resize:vertical;min-height:60px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.fine{font-size:12px;color:var(--muted);margin:0}
+.fine{font-size:12.5px;color:var(--cinza);margin:0}
 .msg{font-size:14px;padding:12px 14px;border-radius:10px;margin:0}
-.msg.ok{background:var(--accent-soft);color:var(--accent)}
-.msg.err{background:#fbe5e2;color:#9b2c1f}
-.queue{font-size:13.5px;color:var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:9px;margin:0}
+.msg.ok{background:#dff5e8;color:#06653a}
+.msg.err{background:#fde4e4;color:#a3161e}
+.msg.sold{background:var(--vendido-fundo);color:#565b6e}
+.queue{font-size:13.5px;background:#fff3c4;padding:10px 12px;border-radius:10px;margin:0}
 
-@media (max-width:720px){
-  header{padding:36px 0 20px}
+@media (max-width:760px){
+  .topo .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:38px}
+  .sombrinha{position:absolute;right:-46px;top:-30px;width:170px;opacity:.9}
+  h1{max-width:9ch;position:relative}
+  .sub{font-size:16px;position:relative}
+  .cond{grid-template-columns:1fr}
+  .cond div{border-left:0;border-top:3px solid var(--tinta)}
+  .cond div:first-child{border-top:0}
+  .linha>span{min-width:100%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .body{padding:11px}
+  .name{font-size:14.5px}
+  .price{font-size:20px}
+  .btn{padding:10px 10px;font-size:14px}
   .m{grid-template-columns:1fr}
   .m-media{min-height:0}
-  .m-media>img{position:static;height:auto;aspect-ratio:1/1;max-height:52vh}
-  .m-info{max-height:none;padding:22px 18px}
-  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:94vh;overflow:auto}
+  .m-media>img{position:static;height:auto;aspect-ratio:1/1;max-height:46vh}
+  .m-info{max-height:none;padding:20px 16px}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;max-height:94vh;overflow:auto}
   .row{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .body{padding:12px}
-  .name{font-size:14.5px}
-  .price{font-size:17px}
-  .meta{font-size:12.5px}
-  .btn{padding:10px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sombrinha{animation:none;transform:rotate(-12deg)}
+  .card{transition:none}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1 id="titulo">Bazar da Mudança</h1>
-    <p class="sub" id="subtitulo"></p>
-    <div class="notice">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-      <div><strong>Retirada em <span id="cidade">Taboão da Serra/SP</span>.</strong> O transporte fica por conta do comprador. Cada item tem uma data a partir da qual pode ser retirado.</div>
-    </div>
-  </header>
+<div class="urgente" id="urgente" hidden><div class="wrap"><span class="dias" id="dias"></span><span id="urgTxt"></span><span class="resto" id="urgResto"></span></div></div>
 
-  <div class="toolbar">
-    <div class="chips" role="group" aria-label="Filtrar">
-      <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
-      <button class="chip" data-f="preco" aria-pressed="false">À venda</button>
-      <button class="chip" data-f="negociacao" aria-pressed="false">Negociável</button>
-      <button class="chip" data-f="doacao" aria-pressed="false">Doação</button>
+<header class="topo">
+  <div class="wrap">
+    <div>
+      <h1 id="titulo">Bazar da Mudança</h1>
+      <p class="sub" id="subtitulo"></p>
     </div>
-    <label class="toggle"><input type="checkbox" id="hideSold"> Ocultar vendidos</label>
+    <svg class="sombrinha" viewBox="0 0 200 230" aria-hidden="true">
+      <line x1="100" y1="96" x2="100" y2="205" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M100 205 q0 18 -16 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#0f1f4d" stroke-width="3" stroke-linejoin="round">
+        <path d="M100 96 L100 6 A90 90 0 0 1 163.6 32.4 Z" fill="#e4252f"/>
+        <path d="M100 96 L163.6 32.4 A90 90 0 0 1 190 96 Z" fill="#ffc81a"/>
+        <path d="M100 96 L190 96 A90 90 0 0 1 163.6 159.6 Z" fill="#0b9a55"/>
+        <path d="M100 96 L163.6 159.6 A90 90 0 0 1 100 186 Z" fill="#fff"/>
+        <path d="M100 96 L100 186 A90 90 0 0 1 36.4 159.6 Z" fill="#e4252f"/>
+        <path d="M100 96 L36.4 159.6 A90 90 0 0 1 10 96 Z" fill="#ffc81a"/>
+        <path d="M100 96 L10 96 A90 90 0 0 1 36.4 32.4 Z" fill="#0b9a55"/>
+        <path d="M100 96 L36.4 32.4 A90 90 0 0 1 100 6 Z" fill="#fff"/>
+      </g>
+      <circle cx="100" cy="96" r="7" fill="#0f1f4d"/>
+    </svg>
   </div>
-  <p class="count" id="count"></p>
+  <span class="listras"></span>
+</header>
 
-  <main class="grid" id="grid" aria-live="polite"><div class="state">Carregando itens…</div></main>
+<div class="wrap">
+  <section class="cond" aria-label="Como funciona">
+    <div class="c1"><strong id="condSinal">Pix de 30% garante</strong>Mandou o sinal e o comprovante, o item é seu. O restante você paga até a retirada.</div>
+    <div class="c2"><strong id="condParc">Até 3x acima de R$ 300</strong><span id="condParcTxt">Itens acima de R$ 300 podem ser parcelados em até 3 vezes. Combine comigo pelo WhatsApp.</span></div>
+    <div class="c3"><strong id="condRet">Retirada</strong><span id="condRetTxt">Retirada em Taboão da Serra/SP. O transporte fica por conta do comprador.</span></div>
+  </section>
+
+  <div class="filtros">
+    <div class="linha" role="group" aria-label="Categoria"><span>Categoria</span><div class="linha" id="chipsCat"></div></div>
+    <div class="linha" role="group" aria-label="Preço"><span>Preço</span>
+      <button class="chip" data-p="todos" aria-pressed="true">Qualquer preço</button>
+      <button class="chip" data-p="ate100" aria-pressed="false">Até R$ 100</button>
+      <button class="chip" data-p="100a300" aria-pressed="false">R$ 100 a R$ 300</button>
+      <button class="chip" data-p="acima300" aria-pressed="false">Acima de R$ 300</button>
+    </div>
+    <div class="linha fim">
+      <label class="toggle" style="flex-direction:row">Ordenar
+        <select id="ordem"><option value="cat">Por categoria</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+      </label>
+      <label class="toggle"><input type="checkbox" id="showSold"> Mostrar vendidos</label>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <main id="lista" aria-live="polite"><div class="state">Carregando itens…</div></main>
 </div>
-<footer><div class="wrap">Reservas são confirmadas por contato direto. Seus dados são usados apenas para combinar a venda e não são compartilhados.</div></footer>
+<footer><div class="wrap">Bazar da Mudança. Seus dados são usados apenas para combinar a venda e não são compartilhados.</div></footer>
 
 <dialog id="dlg" aria-labelledby="mTitle"></dialog>
 
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const grid = $('#grid'), dlg = $('#dlg');
-  let CONFIG = {}, ITEMS = [], RES = {}, filter = 'todos';
+  const lista = $('#lista'), dlg = $('#dlg');
+  let CONFIG = {}, ITEMS = [], RES = {}, cat = 'todas', faixa = 'todos';
+  const CORES = ['var(--vermelho)', 'var(--azul)', 'var(--verde)', 'var(--amarelo)', 'var(--vermelho)', 'var(--azul)'];
 
   const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: n % 1 ? 2 : 0 });
   const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
   const parseDate = s => { const [y,m,d] = String(s||'').split('-').map(Number); return y ? new Date(y, m-1, d) : null; };
   const fmtDate = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const fmtCurta = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const temPreco = it => it.tipo !== 'doacao' && it.tipo !== 'negociacao' && it.preco != null;
+  const parcela = it => temPreco(it) && Number(it.preco) > (CONFIG.parcelasAcimaDe ?? 300);
+  const sinal = it => Math.ceil(Number(it.preco) * (CONFIG.sinalPercentual ?? 30) / 100);
+  const zap = msg => `https://wa.me/${String(CONFIG.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`;
 
   function statusOf(it) {
     if (it.status === 'vendido') return 'vendido';
     if (it.status === 'reservado' || (RES[it.id] || 0) > 0) return 'reservado';
     return 'disponivel';
   }
-  function priceHtml(it) {
+  function priceHtml(it, full) {
     if (it.tipo === 'doacao') return '<span class="price soft">Doação</span>';
-    if (it.tipo === 'negociacao' || it.preco == null) return '<span class="price soft">Aberto a negociação</span>';
-    return `<span class="price">${brl(Number(it.preco))}</span>`;
+    if (!temPreco(it)) return '<span class="price soft">Faça sua oferta</span>';
+    const n = CONFIG.parcelasMax ?? 3;
+    return `${full && it.precoOriginal ? `<span class="de">Novo por ${brl(Number(it.precoOriginal))}</span>` : ''}
+      <span class="price">${brl(Number(it.preco))}</span>
+      ${parcela(it) ? `<span class="parc">ou em até ${n}x de ${brl(Math.round(Number(it.preco) / n * 100) / 100)}</span>` : ''}`;
   }
   function availText(it) {
     const d = parseDate(it.disponivelAPartirDe);
@@ -160,82 +255,133 @@ textarea{resize:vertical;min-height:60px}
   function boughtText(it) {
     const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
     const [y, m] = String(it.compradoEm || '').split('-').map(Number);
-    const when = y ? `em ${meses[(m || 1) - 1]}/${y}` : '';
-    const paid = it.precoOriginal ? `novo por ${brl(Number(it.precoOriginal))}` : '';
-    return [when, paid].filter(Boolean).join(', ');
+    return y ? `em ${meses[(m || 1) - 1]}/${y}` : '';
   }
   const badge = (st, x = '') => st === 'vendido' ? `<span class="badge sold ${x}">Vendido</span>`
     : st === 'reservado' ? `<span class="badge res ${x}">Reservado</span>` : `<span class="badge ${x}">Disponível</span>`;
-  const btnLabel = st => st === 'vendido' ? 'Vendido' : st === 'reservado' ? 'Entrar na fila' : 'Reservar item';
+  const btnLabel = st => st === 'vendido' ? 'Vendido' : st === 'reservado' ? 'Entrar na fila' : 'Reservar';
+
+  function card(it, cor) {
+    const st = statusOf(it), sold = st === 'vendido';
+    return `<article class="card ${sold ? 'is-sold' : ''}" style="--cor:${cor}" ${sold ? '' : 'tabindex="0"'} data-id="${esc(it.id)}" aria-label="${esc(it.nome)}">
+      <div class="ph"><img src="${esc((it.fotos||[])[0] || 'assets/img/sem-foto.svg')}" alt="${esc(it.nome)}" loading="lazy">${badge(st)}</div>
+      <div class="body">
+        <h3 class="name">${esc(it.nome)}</h3>
+        ${priceHtml(it)}
+        <span class="meta">Estado: ${esc(it.estado || 'a confirmar')}</span>
+        <div class="spacer"></div>
+        <button class="btn ${st === 'reservado' ? 'alt' : ''}" ${sold ? 'disabled' : ''} tabindex="-1">${btnLabel(st)}</button>
+      </div></article>`;
+  }
 
   function render() {
-    const hide = $('#hideSold').checked;
-    const order = { disponivel: 0, reservado: 1, vendido: 2 };
+    const show = $('#showSold').checked, ordem = $('#ordem').value;
+    const rank = { disponivel: 0, reservado: 1, vendido: 2 };
+    const naFaixa = it => {
+      if (faixa === 'todos') return true;
+      if (!temPreco(it)) return false;
+      const p = Number(it.preco);
+      return faixa === 'ate100' ? p <= 100 : faixa === '100a300' ? p > 100 && p <= 300 : p > 300;
+    };
+    const preco = it => temPreco(it) ? Number(it.preco) : (ordem === 'maior' ? -1 : Infinity);
     const list = ITEMS
-      .filter(it => filter === 'todos' || (filter === 'negociacao' ? (it.tipo === 'negociacao' || (it.tipo !== 'doacao' && it.preco == null)) : it.tipo === filter))
-      .filter(it => !(hide && statusOf(it) === 'vendido'))
-      .sort((a, b) => order[statusOf(a)] - order[statusOf(b)]);
-    const avail = ITEMS.filter(it => statusOf(it) !== 'vendido').length;
-    $('#count').textContent = `${avail} de ${ITEMS.length} itens ainda disponíveis`;
-    if (!list.length) { grid.innerHTML = '<div class="state">Nenhum item neste filtro.</div>'; return; }
-    grid.innerHTML = list.map(it => {
-      const st = statusOf(it);
-      return `<article class="card ${st === 'vendido' ? 'is-sold' : ''}" tabindex="0" data-id="${esc(it.id)}" aria-label="${esc(it.nome)}">
-        <div class="ph"><img src="${esc((it.fotos||[])[0] || '')}" alt="${esc(it.nome)}" loading="lazy">${badge(st)}</div>
-        <div class="body">
-          <h2 class="name">${esc(it.nome)}</h2>
-          ${priceHtml(it)}
-          <div class="meta"><span>Estado: ${esc(it.estado || '—')}</span><span>${availText(it)}</span></div>
-          <div class="spacer"></div>
-          <button class="btn ${st === 'reservado' ? 'alt' : ''}" ${st === 'vendido' ? 'disabled' : ''} tabindex="-1">${btnLabel(st)}</button>
-        </div></article>`;
+      .filter(it => cat === 'todas' || it.categoria === cat)
+      .filter(naFaixa)
+      .filter(it => show || statusOf(it) !== 'vendido')
+      .sort((a, b) => rank[statusOf(a)] - rank[statusOf(b)] || (ordem === 'maior' ? preco(b) - preco(a) : preco(a) - preco(b)));
+
+    const vendidos = ITEMS.filter(it => statusOf(it) === 'vendido').length;
+    const livres = ITEMS.filter(it => statusOf(it) === 'disponivel').length;
+    $('#count').textContent = `${list.length} ${list.length === 1 ? 'item' : 'itens'} nesta seleção`;
+    $('#urgResto').textContent = `${vendidos} já foram, ${livres} ainda sem dono.`;
+    if (!list.length) { lista.innerHTML = '<div class="state">Nenhum item com esses filtros. Tente outra categoria ou faixa de preço.</div>'; return; }
+
+    const cats = CONFIG.categorias || [];
+    const corDe = id => CORES[Math.max(0, cats.findIndex(c => c.id === id)) % CORES.length];
+    if (ordem !== 'cat') { lista.innerHTML = `<div class="grid" style="margin-top:22px">${list.map(it => card(it, corDe(it.categoria))).join('')}</div>`; return; }
+    lista.innerHTML = cats.map(c => {
+      const its = list.filter(it => it.categoria === c.id);
+      if (!its.length) return '';
+      return `<div class="cat" style="--cor:${corDe(c.id)}"><i></i><h2>${esc(c.nome)}</h2><small>${its.length} ${its.length === 1 ? 'item' : 'itens'}</small></div>
+        <div class="grid">${its.map(it => card(it, corDe(c.id))).join('')}</div>`;
     }).join('');
   }
 
   function openItem(id) {
     const it = ITEMS.find(x => x.id === id); if (!it) return;
-    const st = statusOf(it), n = RES[it.id] || 0, fotos = it.fotos || [];
-    const negotiable = it.tipo === 'negociacao' || (it.tipo !== 'doacao' && it.preco == null);
+    const st = statusOf(it); if (st === 'vendido') return;
+    const n = RES[it.id] || 0, fotos = it.fotos || [];
+    const negociavel = it.tipo === 'negociacao' || (it.tipo !== 'doacao' && it.preco == null);
+    const valor = temPreco(it) ? ` (${brl(Number(it.preco))})` : '';
+    const msgReserva = st === 'reservado'
+      ? `Oi, Guilherme! Quero entrar na fila deste item do Bazar da Mudança: ${it.nome}${valor}.`
+      : `Oi, Guilherme! Quero reservar este item do Bazar da Mudança: ${it.nome}${valor}.`;
+    const podePix = st === 'disponivel' && temPreco(it) && CONFIG.pixChave;
+    const pct = CONFIG.sinalPercentual ?? 30;
+    const msgPix = podePix ? `Oi, Guilherme! Fiz o Pix de sinal de ${brl(sinal(it))} para reservar: ${it.nome}${valor}. Segue o comprovante.` : '';
+
     dlg.innerHTML = `<div class="m">
       <div class="m-media"><button class="close" aria-label="Fechar">×</button>
-        <img id="mImg" src="${esc(fotos[0]||'')}" alt="${esc(it.nome)}">
+        <img id="mImg" src="${esc(fotos[0] || 'assets/img/sem-foto.svg')}" alt="${esc(it.nome)}">
         ${fotos.length > 1 ? `<div class="thumbs">${fotos.map((f,i) => `<button data-src="${esc(f)}" aria-current="${i===0}" aria-label="Foto ${i+1}"><img src="${esc(f)}" alt=""></button>`).join('')}</div>` : ''}
       </div>
       <div class="m-info">
         <div>${badge(st, 'inline')}</div>
         <h2 id="mTitle">${esc(it.nome)}</h2>
-        ${priceHtml(it)}
+        ${priceHtml(it, true)}
         ${it.descricao ? `<p class="desc">${esc(it.descricao)}</p>` : ''}
-        <dl><dt>Estado</dt><dd>${esc(it.estado || '—')}</dd><dt>Retirada</dt><dd>${availText(it).replace('Retirada: ','').replace('Retirada a partir','A partir')} · ${esc(CONFIG.cidade || '')}</dd><dt>Transporte</dt><dd>Por conta do comprador</dd>${boughtText(it) ? `<dt>Comprado</dt><dd>${boughtText(it)}</dd>` : ''}</dl>
-        ${st === 'vendido' ? '<p class="msg err" style="background:var(--sold-soft);color:var(--sold)">Este item já foi vendido.</p>' : `
+        <dl><dt>Estado</dt><dd>${esc(it.estado || 'a confirmar')}</dd><dt>Retirada</dt><dd>${availText(it).replace('Retirada: ','').replace('Retirada a partir','A partir')}, em ${esc(CONFIG.cidade || '')}</dd><dt>Transporte</dt><dd>Por conta do comprador</dd>${boughtText(it) ? `<dt>Comprado</dt><dd>${boughtText(it)}</dd>` : ''}</dl>
+        ${st === 'reservado' ? `<p class="queue">Este item já tem ${n > 1 ? n + ' reservas' : 'uma reserva'}. Se não ${n > 1 ? 'forem' : 'for'} adiante, eu chamo o próximo da fila.</p>` : ''}
+        <div class="acoes">
+          ${CONFIG.whatsapp ? `<a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(msgReserva))}">${st === 'reservado' ? 'Entrar na fila pelo WhatsApp' : negociavel ? 'Fazer oferta pelo WhatsApp' : 'Reservar pelo WhatsApp'}</a>` : ''}
+          ${podePix ? `<button class="btn pix" id="bPix" aria-expanded="false" aria-controls="pixbox">FAZER PIX E RESERVAR IMEDIATAMENTE</button>
+          <div class="pixbox" id="pixbox" hidden>
+            <ol>
+              <li>Faça um Pix de pelo menos <strong>${brl(sinal(it))}</strong> (${pct}% do valor) para a chave abaixo${CONFIG.pixNome ? `, em nome de <strong>${esc(CONFIG.pixNome)}</strong>` : ''}.</li>
+              <li>Envie o comprovante pelo WhatsApp. Assim que eu receber, o item fica reservado para você.</li>
+              <li>O restante (${brl(Number(it.preco) - sinal(it))}) você paga até a retirada.</li>
+            </ol>
+            <div class="chave"><code id="chave">${esc(CONFIG.pixChave)}</code><button class="btn claro" id="bCopia" type="button">Copiar chave</button></div>
+            ${CONFIG.whatsapp ? `<a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(msgPix))}">Enviar comprovante pelo WhatsApp</a>` : ''}
+          </div>` : ''}
+        </div>
+        ${CONFIG.reservasUrl ? `<details><summary>Prefere deixar seus dados pelo formulário?</summary>
         <form id="f" novalidate>
-          <h3>${st === 'reservado' ? 'Entrar na fila de espera' : 'Reservar este item'}</h3>
-          ${st === 'reservado' ? `<p class="queue">Este item já tem ${n > 1 ? n + ' reservas' : 'uma reserva'}. Se ${n > 1 ? 'elas não forem' : 'ela não for'} adiante, eu entro em contato com o próximo da fila.</p>` : ''}
           <label>Nome<input name="nome" required autocomplete="name" maxlength="100"></label>
           <div class="row">
             <label>Email<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
             <label>Telefone / WhatsApp<input name="telefone" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000" maxlength="20"></label>
           </div>
-          ${negotiable ? '<label>Sua oferta (R$, opcional)<input name="oferta" inputmode="decimal" placeholder="Ex.: 300" maxlength="12"></label>' : ''}
+          ${negociavel ? '<label>Sua oferta (R$, opcional)<input name="oferta" inputmode="decimal" placeholder="Ex.: 300" maxlength="12"></label>' : ''}
           <label>Mensagem (opcional)<textarea name="mensagem" maxlength="500"></textarea></label>
           <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn ${st === 'reservado' ? 'alt' : ''}" type="submit">${st === 'reservado' ? 'Entrar na fila' : 'Confirmar reserva'}</button>
-          <p class="fine">Seus dados são usados apenas para combinar esta venda. A reserva não envolve pagamento pelo site.</p>
+          <button class="btn ${st === 'reservado' ? 'alt' : ''}" type="submit">${st === 'reservado' ? 'Entrar na fila' : 'Enviar reserva'}</button>
+          <p class="fine">Seus dados são usados apenas para combinar esta venda.</p>
           <div id="fmsg"></div>
-        </form>`}
+        </form></details>` : ''}
       </div></div>`;
     dlg.querySelector('.close').onclick = () => dlg.close();
     dlg.querySelectorAll('.thumbs button').forEach(b => b.onclick = () => {
       $('#mImg').src = b.dataset.src;
       dlg.querySelectorAll('.thumbs button').forEach(x => x.setAttribute('aria-current', x === b));
     });
+    const bPix = dlg.querySelector('#bPix');
+    if (bPix) {
+      bPix.onclick = () => { const box = $('#pixbox'); box.hidden = !box.hidden; bPix.setAttribute('aria-expanded', !box.hidden); if (!box.hidden) box.scrollIntoView({ block: 'nearest' }); };
+      $('#bCopia').onclick = async e => {
+        try { await navigator.clipboard.writeText(CONFIG.pixChave); e.target.textContent = 'Chave copiada'; }
+        catch (_) { const r = document.createRange(); r.selectNodeContents($('#chave')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Selecionada: copie'; }
+      };
+    }
     const f = dlg.querySelector('#f'); if (f) { f.onsubmit = e => submit(e, it); maskPhone(f.telefone); }
     dlg.showModal();
   }
 
   function maskPhone(inp) {
     inp.addEventListener('input', () => {
-      let d = inp.value.replace(/\D/g, '').slice(0, 11);
+      let d = inp.value.replace(/\D/g, '');
+      if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+      d = d.slice(0, 11);
       if (d.length > 6) inp.value = `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
       else if (d.length > 2) inp.value = `(${d.slice(0,2)}) ${d.slice(2)}`;
       else inp.value = d;
@@ -250,7 +396,6 @@ textarea{resize:vertical;min-height:60px}
     if (!data.nome.trim()) return show('err', 'Informe seu nome.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show('err', 'Informe um email válido.');
     if (data.telefone.replace(/\D/g, '').length < 10) return show('err', 'Informe o telefone com DDD.');
-    if (!CONFIG.reservasUrl) return show('err', 'As reservas ainda não estão ativas. Volte em breve!');
     btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       const r = await fetch(CONFIG.reservasUrl, { method: 'POST', body: JSON.stringify({ ...data, itemId: it.id, itemNome: it.nome }) });
@@ -259,7 +404,7 @@ textarea{resize:vertical;min-height:60px}
       if (!j.duplicada) RES[it.id] = (RES[it.id] || 0) + 1;
       f.innerHTML = `<p class="msg ok"><strong>${j.posicao == 1 ? 'Reserva recebida!' : 'Você está na fila!'}</strong><br>${
         j.duplicada ? 'Você já tinha reservado este item. ' : ''}${
-        j.posicao == 1 ? 'O item está reservado para você. Vou entrar em contato pelo WhatsApp ou email para combinar a retirada.'
+        j.posicao == 1 ? 'Vou entrar em contato pelo WhatsApp para combinar o sinal e a retirada.'
                        : `Sua posição na fila é ${j.posicao}. Se as reservas anteriores não forem adiante, eu entro em contato com você.`}</p>`;
       render();
     } catch (err) {
@@ -268,36 +413,55 @@ textarea{resize:vertical;min-height:60px}
     }
   }
 
-  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openItem(c.dataset.id); });
-  grid.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); openItem(e.target.dataset.id); } });
+  function urgencia() {
+    const fim = parseDate(CONFIG.prazoFinal); if (!fim) return;
+    const dias = Math.round((fim - today()) / 864e5);
+    $('#dias').textContent = dias > 1 ? `Faltam ${dias} dias` : dias === 1 ? 'Falta 1 dia' : dias === 0 ? 'Último dia' : 'Últimos itens';
+    $('#urgTxt').textContent = dias >= 0 ? `Tudo precisa sair até ${fmtCurta(fim)}.` : 'O que sobrou ainda pode ser seu.';
+    $('#urgente').hidden = false;
+  }
+
+  lista.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openItem(c.dataset.id); });
+  lista.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); openItem(e.target.dataset.id); } });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    filter = c.dataset.f;
-    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
-    render();
-  });
-  $('#hideSold').onchange = render;
+  const pressiona = (sel, alvo) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === alvo));
+  document.querySelectorAll('.chip[data-p]').forEach(c => c.onclick = () => { faixa = c.dataset.p; pressiona('.chip[data-p]', c); render(); });
+  $('#showSold').onchange = render; $('#ordem').onchange = render;
 
   async function load() {
     let db;
-    try {
-      const r = await fetch('assets/items.json?v=' + Date.now());
-      db = await r.json();
-    } catch (e) {
-      grid.innerHTML = '<div class="state">Não foi possível carregar o catálogo. Se você é o dono, confira se o <code>items.json</code> está com o formato correto (vírgulas e aspas).</div>';
-      return;
-    }
+    try { db = await (await fetch('assets/items.json?v=' + Date.now())).json(); }
+    catch (e) { lista.innerHTML = '<div class="state">Não foi possível carregar o catálogo. Se você é o dono, confira se o <code>items.json</code> está com o formato correto (vírgulas e aspas).</div>'; return; }
     CONFIG = db.config || {}; ITEMS = db.items || [];
     if (CONFIG.titulo) { $('#titulo').textContent = CONFIG.titulo; document.title = CONFIG.titulo; }
     $('#subtitulo').textContent = CONFIG.subtitulo || '';
-    if (CONFIG.cidade) $('#cidade').textContent = CONFIG.cidade;
-    render();
+    const pct = CONFIG.sinalPercentual ?? 30, lim = CONFIG.parcelasAcimaDe ?? 300, n = CONFIG.parcelasMax ?? 3;
+    $('#condSinal').textContent = `Pix de ${pct}% garante`;
+    $('#condParc').textContent = `Até ${n}x acima de ${brl(lim)}`;
+    $('#condParcTxt').textContent = `Itens acima de ${brl(lim)} podem ser parcelados em até ${n} vezes. Combine comigo pelo WhatsApp.`;
+    const ret = parseDate((ITEMS[0] || {}).disponivelAPartirDe);
+    $('#condRet').textContent = ret && ret > today() ? `Retirada a partir de ${fmtCurta(ret)}` : 'Retirada imediata';
+    $('#condRetTxt').textContent = `Em ${CONFIG.cidade || 'São Paulo'}. O transporte fica por conta do comprador.`;
+    $('#chipsCat').innerHTML = [{ id: 'todas', nome: 'Todas' }, ...(CONFIG.categorias || [])]
+      .map(c => `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${c.id === 'todas'}">${esc(c.nome)}</button>`).join('');
+    document.querySelectorAll('.chip[data-c]').forEach(c => c.onclick = () => { cat = c.dataset.c; pressiona('.chip[data-c]', c); render(); });
+    urgencia(); render();
     if (CONFIG.reservasUrl) {
       try {
         const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
         const j = await (await fetch(CONFIG.reservasUrl, { signal: ctrl.signal })).json();
         clearTimeout(t);
-        if (j.ok) { RES = j.reservas || {}; render(); }
+        if (j.ok) {
+          RES = j.reservas || {};
+          // ajustes feitos na página de admin (status e preço) valem sobre o items.json
+          const adm = j.itens || {};
+          ITEMS.forEach(it => {
+            const o = adm[it.id]; if (!o) return;
+            if (o.status) it.status = o.status;
+            if (o.preco != null) { it.preco = o.preco; if (it.tipo === 'negociacao') it.tipo = 'preco'; }
+          });
+          render();
+        }
       } catch (e) { /* sem conexão com o Apps Script: mostra status do JSON */ }
     }
   }

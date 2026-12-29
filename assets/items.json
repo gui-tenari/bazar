@@ -1,9 +1,38 @@
 {
   "config": {
     "titulo": "Bazar da Mudança",
-    "subtitulo": "Estou me mudando para Pernambuco e tudo o que não vai comigo está aqui. Reserve pelo site e eu entro em contato para combinar.",
+    "subtitulo": "Tô de mudança pra Pernambuco e tudo o que não vai comigo está aqui. Reserve pelo WhatsApp ou garanta na hora com um Pix.",
     "cidade": "Taboão da Serra/SP",
-    "reservasUrl": "https://script.google.com/macros/s/AKfycbw0h3FIQVFSyYtYQW3LiQLwjQkXL4pcMoGxkdbig3nRgxfArQjvbOhF3RBRdl6XEtd3tQ/exec"
+    "reservasUrl": "https://script.google.com/macros/s/AKfycbw0h3FIQVFSyYtYQW3LiQLwjQkXL4pcMoGxkdbig3nRgxfArQjvbOhF3RBRdl6XEtd3tQ/exec",
+    "categorias": [
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos e games"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos"
+      },
+      {
+        "id": "moveis",
+        "nome": "Móveis"
+      },
+      {
+        "id": "casa",
+        "nome": "Casa e cozinha"
+      },
+      {
+        "id": "musica",
+        "nome": "Música e treino"
+      }
+    ],
+    "prazoFinal": "2027-01-15",
+    "parcelasAcimaDe": 300,
+    "parcelasMax": 3,
+    "sinalPercentual": 30,
+    "whatsapp": "5511963628740",
+    "pixChave": "3f929b81-3be7-40fe-87c7-48a2b6636b0b",
+    "pixNome": "Guilherme Tenari"
   },
   "items": [
     {
@@ -13,24 +42,12 @@
       "tipo": "preco",
       "preco": 3300,
       "estado": "Como novo",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/ps5-slim.jpg"
-      ]
-    },
-    {
-      "id": "controles-dualsense",
-      "nome": "2 controles DualSense + base de carregamento",
-      "descricao": "Controles de PS5 com suporte carregador duplo.",
-      "tipo": "preco",
-      "preco": 700,
-      "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
-      "fotos": [
-        "assets/img/controles-dualsense.jpg"
-      ]
+      ],
+      "categoria": "eletronicos"
     },
     {
       "id": "monitor-dell",
@@ -39,11 +56,12 @@
       "tipo": "preco",
       "preco": 750,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/monitor-dell.jpg"
-      ]
+      ],
+      "categoria": "eletronicos"
     },
     {
       "id": "cadeira-flexform",
@@ -52,11 +70,12 @@
       "tipo": "preco",
       "preco": 800,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/cadeira-flexform.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "escrivaninha-industrial",
@@ -65,11 +84,12 @@
       "tipo": "preco",
       "preco": 200,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/escrivaninha-industrial.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "escrivaninha-prateleiras",
@@ -78,11 +98,12 @@
       "tipo": "preco",
       "preco": 250,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/escrivaninha-prateleiras.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "colchao-emma-solteiro",
@@ -91,12 +112,13 @@
       "tipo": "preco",
       "preco": 500,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/cama-box-solteiro.jpg"
       ],
-      "precoOriginal": 1199
+      "precoOriginal": 1199,
+      "categoria": "moveis"
     },
     {
       "id": "cama-box-solteiro",
@@ -105,12 +127,13 @@
       "tipo": "preco",
       "preco": 350,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/cama-box-solteiro.jpg"
       ],
-      "precoOriginal": 600
+      "precoOriginal": 600,
+      "categoria": "moveis"
     },
     {
       "id": "estante-pinus",
@@ -119,11 +142,12 @@
       "tipo": "preco",
       "preco": 80,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/estante-pinus.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "ventilador-mondial",
@@ -132,11 +156,12 @@
       "tipo": "preco",
       "preco": 80,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/ventilador-mondial.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "barra-fixa-parede",
@@ -145,12 +170,13 @@
       "tipo": "preco",
       "preco": 150,
       "estado": "Ótimo",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/barra-fixa-parede.jpg",
         "assets/img/barra-fixa-parede-2.jpg"
-      ]
+      ],
+      "categoria": "musica"
     },
     {
       "id": "espelho-retangular",
@@ -159,11 +185,12 @@
       "tipo": "preco",
       "preco": 120,
       "estado": "Ótimo",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/espelho-retangular.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "air-fryer-mondial",
@@ -172,11 +199,12 @@
       "tipo": "preco",
       "preco": 150,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/air-fryer-mondial.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "sanduicheira-mondial",
@@ -185,11 +213,12 @@
       "tipo": "preco",
       "preco": 50,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/sanduicheira-mondial.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "mixer-gradiente",
@@ -198,11 +227,12 @@
       "tipo": "preco",
       "preco": 60,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/mixer-gradiente.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "moedor-cafe-oster",
@@ -211,24 +241,12 @@
       "tipo": "preco",
       "preco": 80,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/moedor-cafe-oster.jpg"
-      ]
-    },
-    {
-      "id": "garrafa-termica",
-      "nome": "Garrafa térmica Home Style",
-      "descricao": "Verde, com alça de madeira.",
-      "tipo": "preco",
-      "preco": 60,
-      "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
-      "fotos": [
-        "assets/img/garrafa-termica.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "copos-stanley",
@@ -237,11 +255,12 @@
       "tipo": "preco",
       "preco": 180,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/copos-stanley.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "pratos-ceramica",
@@ -250,11 +269,12 @@
       "tipo": "negociacao",
       "preco": null,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/pratos-ceramica.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "panelas-ceramica",
@@ -263,11 +283,12 @@
       "tipo": "negociacao",
       "preco": null,
       "estado": "Com marcas de uso",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/panelas-ceramica.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "inalador-omron",
@@ -276,11 +297,12 @@
       "tipo": "preco",
       "preco": 110,
       "estado": "Ótimo",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/inalador-omron.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "secador-taiff",
@@ -289,11 +311,12 @@
       "tipo": "preco",
       "preco": 100,
       "estado": "Ótimo",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/secador-taiff.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "violao-hofma",
@@ -302,12 +325,13 @@
       "tipo": "preco",
       "preco": 550,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/violao-hofma.jpg",
         "assets/img/violao-hofma-2.jpg"
-      ]
+      ],
+      "categoria": "musica"
     },
     {
       "id": "violao-giannini",
@@ -316,11 +340,12 @@
       "tipo": "doacao",
       "preco": null,
       "estado": "Bem avariado",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/violao-giannini.jpg"
-      ]
+      ],
+      "categoria": "musica"
     },
     {
       "id": "travesseiro",
@@ -329,11 +354,12 @@
       "tipo": "doacao",
       "preco": null,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/travesseiro.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "cobertores",
@@ -342,11 +368,12 @@
       "tipo": "doacao",
       "preco": null,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/cobertores.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "lavadora-electrolux-lac12",
@@ -355,13 +382,14 @@
       "tipo": "preco",
       "preco": 1050,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": 1829,
       "compradoEm": "2025-03",
       "fotos": [
         "assets/img/lavadora-electrolux-lac12.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "fogao-consul-cfo4var",
@@ -370,13 +398,14 @@
       "tipo": "preco",
       "preco": 750,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": 1448,
       "compradoEm": "2025-03",
       "fotos": [
         "assets/img/fogao-consul-cfo4var.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "cabeceira-queen-calitan",
@@ -385,13 +414,14 @@
       "tipo": "preco",
       "preco": 320,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": 667,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/cabeceira-queen-calitan.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "painel-tv-bento",
@@ -400,13 +430,14 @@
       "tipo": "preco",
       "preco": 170,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": 366,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/painel-tv-bento.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "mesa-jantar-ditalia",
@@ -415,13 +446,14 @@
       "tipo": "preco",
       "preco": 350,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/mesa-jantar-ditalia.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "microondas-philco-20l",
@@ -430,13 +462,14 @@
       "tipo": "preco",
       "preco": 280,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": 570,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/microondas-philco-20l.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "cadeira-escritorio-jadel",
@@ -445,13 +478,14 @@
       "tipo": "preco",
       "preco": 180,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/cadeira-escritorio-jadel.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "echo-dot-5",
@@ -460,13 +494,14 @@
       "tipo": "preco",
       "preco": 320,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "compradoEm": "2026-08",
       "fotos": [
         "assets/img/echo-dot-5.jpg"
-      ]
+      ],
+      "categoria": "eletronicos"
     },
     {
       "id": "escada-aluminio-3-degraus",
@@ -475,13 +510,14 @@
       "tipo": "preco",
       "preco": 80,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "precoOriginal": null,
       "compradoEm": "2026-06",
       "fotos": [
         "assets/img/escada-aluminio-3-degraus.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "potes-vidro-bambu",
@@ -490,13 +526,14 @@
       "tipo": "negociacao",
       "preco": null,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "precoOriginal": null,
       "compradoEm": "2026-06",
       "fotos": [
         "assets/img/potes-vidro-bambu.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "porta-chaves-parede",
@@ -505,13 +542,14 @@
       "tipo": "preco",
       "preco": 20,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/porta-chaves-parede.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "geladeira-brastemp-brm44hk",
@@ -520,13 +558,14 @@
       "tipo": "preco",
       "preco": 1900,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "vendido",
       "precoOriginal": 3199,
       "compradoEm": "2025-03",
       "fotos": [
         "assets/img/geladeira-brastemp-brm44hk.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "id": "tv-lg-55-4k",
@@ -535,13 +574,14 @@
       "tipo": "preco",
       "preco": 1700,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "vendido",
       "precoOriginal": 2754,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/tv-lg-55-4k.jpg"
-      ]
+      ],
+      "categoria": "eletronicos"
     },
     {
       "id": "sofa-retratil-prime",
@@ -550,13 +590,14 @@
       "tipo": "preco",
       "preco": 1100,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "vendido",
       "precoOriginal": 2414,
       "compradoEm": "2025-05",
       "fotos": [
         "assets/img/sofa-retratil-prime.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "guarda-roupa-casal-coliseu",
@@ -565,13 +606,14 @@
       "tipo": "preco",
       "preco": 1150,
       "estado": "A confirmar",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "vendido",
       "precoOriginal": 2412,
       "compradoEm": "2025-11",
       "fotos": [
         "assets/img/guarda-roupa-casal-coliseu.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "id": "luminaria-mesa",
@@ -580,11 +622,12 @@
       "tipo": "preco",
       "preco": 30,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "fotos": [
         "assets/img/luminaria-mesa.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "id": "quadro-planejamento",
@@ -593,16 +636,17 @@
       "tipo": "preco",
       "preco": 30,
       "estado": "Bom",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "fotos": [
         "assets/img/quadro-planejamento.jpg"
-      ]
+      ],
+      "categoria": "casa"
     },
     {
       "tipo": "preco",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "precoOriginal": null,
       "id": "cama-box-casal",
       "nome": "Cama box casal + colchão",
@@ -612,12 +656,13 @@
       "fotos": [
         "assets/img/cama-box-casal.jpg",
         "assets/img/cama-box-casal-2.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "tipo": "preco",
-      "disponivelAPartirDe": "2027-01-01",
-      "status": "disponivel",
+      "disponivelAPartirDe": "2027-01-10",
+      "status": "vendido",
       "precoOriginal": null,
       "id": "aspirador-britania",
       "nome": "Aspirador de pó Britânia",
@@ -626,11 +671,12 @@
       "estado": "A confirmar",
       "fotos": [
         "assets/img/aspirador-britania.jpg"
-      ]
+      ],
+      "categoria": "eletrodomesticos"
     },
     {
       "tipo": "preco",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "id": "prateleiras-flutuantes",
@@ -640,11 +686,12 @@
       "estado": "Bom",
       "fotos": [
         "assets/img/prateleiras-flutuantes.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     },
     {
       "tipo": "preco",
-      "disponivelAPartirDe": "2027-01-01",
+      "disponivelAPartirDe": "2027-01-10",
       "status": "disponivel",
       "precoOriginal": null,
       "id": "puff-preto",
@@ -654,7 +701,8 @@
       "estado": "Bom",
       "fotos": [
         "assets/img/puff-preto.jpg"
-      ]
+      ],
+      "categoria": "moveis"
     }
   ]
 }
