@@ -31,6 +31,13 @@ input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px soli
 .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
 .barra input{flex:1;min-width:180px;font-weight:500}
 .barra span{font-size:14px;color:var(--cinza);font-weight:600}
+.grupo{font:400 22px/1.1 "Bowlby One",sans-serif;margin:26px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--tinta);scroll-margin-top:84px}
+.grupo small{font:700 14px Figtree,sans-serif;color:var(--cinza)}
+.grupo.disponivel{color:var(--verde)} .grupo.reservado{color:#a36b00} .grupo.vendido{color:#6b7087}
+.barra{position:sticky;top:0;background:var(--neutro);padding:10px 0;z-index:2}
+#resumo{display:flex;flex-wrap:wrap;gap:6px}
+.pula{font:700 13.5px Figtree,sans-serif;text-decoration:none;border:2px solid var(--tinta);border-radius:999px;padding:4px 11px;color:#fff}
+.pula.disponivel{background:var(--verde)} .pula.reservado{background:var(--amarelo);color:var(--tinta)} .pula.vendido{background:#8b90a3}
 .item{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:center}
 .item img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--neutro)}
 .item h3{margin:0;font-size:15.5px;line-height:1.25}
@@ -59,7 +66,7 @@ input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px soli
   <section id="painel" hidden>
     <div class="barra">
       <input id="busca" type="search" placeholder="Buscar item" aria-label="Buscar item">
-      <span id="resumo"></span>
+      <nav id="resumo" aria-label="Ir para"></nav>
     </div>
     <div id="lista"></div>
   </section>
@@ -88,9 +95,15 @@ input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px soli
     return { status: o.status || (it.status === 'vendido' ? 'vendido' : 'disponivel'), preco: o.preco != null ? o.preco : (it.preco ?? '') };
   };
 
+  // como o item aparece no site: reserva ativa na planilha também conta como reservado
+  const noSiteDe = it => {
+    const st = atual(it).status;
+    return st === 'vendido' ? 'vendido' : (st === 'reservado' || (RES[it.id] || 0) > 0) ? 'reservado' : 'disponivel';
+  };
+
   function linha(it) {
     const a = atual(it), n = RES[it.id] || 0;
-    const noSite = a.status === 'vendido' ? 'vendido' : (a.status === 'reservado' || n > 0) ? 'reservado' : 'disponivel';
+    const noSite = noSiteDe(it);
     return `<div class="item ${noSite === 'vendido' ? 'vendido' : ''}" data-id="${esc(it.id)}" data-nome="${esc(it.nome.toLowerCase())}">
       <img src="${esc((it.fotos || [])[0] || 'assets/img/sem-foto.svg')}" alt="" loading="lazy">
       <div><h3>${esc(it.nome)}</h3><small>No site: ${ROTULO[noSite]}${n ? `, ${n} ${n > 1 ? 'reservas ativas' : 'reserva ativa'} na planilha` : ''}</small></div>
@@ -104,12 +117,14 @@ input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px soli
 
   function desenha() {
     const q = $('#busca').value.trim().toLowerCase();
-    const ordem = { disponivel: 0, reservado: 1, vendido: 2 };
-    const lista = ITEMS.filter(it => !q || it.nome.toLowerCase().includes(q))
-      .sort((x, y) => ordem[atual(x).status] - ordem[atual(y).status] || x.nome.localeCompare(y.nome));
-    $('#lista').innerHTML = lista.map(linha).join('') || '<p>Nenhum item com esse nome.</p>';
-    const vend = ITEMS.filter(it => atual(it).status === 'vendido').length;
-    $('#resumo').textContent = `${ITEMS.length - vend} à venda, ${vend} vendidos`;
+    const lista = ITEMS.filter(it => !q || it.nome.toLowerCase().includes(q)).sort((x, y) => x.nome.localeCompare(y.nome));
+    const total = k => ITEMS.filter(it => noSiteDe(it) === k).length;
+    $('#lista').innerHTML = Object.keys(ROTULO).map(k => {
+      const its = lista.filter(it => noSiteDe(it) === k);
+      if (!its.length) return '';
+      return `<h2 class="grupo ${k}" id="g-${k}">${ROTULO[k]} <small>${its.length}</small></h2>${its.map(linha).join('')}`;
+    }).join('') || '<p>Nenhum item com esse nome.</p>';
+    $('#resumo').innerHTML = Object.keys(ROTULO).map(k => `<a class="pula ${k}" href="#g-${k}">${ROTULO[k]}: ${total(k)}</a>`).join('');
   }
 
   $('#lista').addEventListener('input', e => {
