@@ -36,6 +36,9 @@ h1{font:400 clamp(40px,8.2vw,92px)/.95 "Bowlby One",Impact,sans-serif;margin:0 0
 .sub{max-width:560px;margin:0;font-size:18px;color:#dfe6ff}
 .sombrinha{width:clamp(150px,26vw,300px);height:auto;flex:none;transform-origin:50% 44%;animation:gira 1.4s cubic-bezier(.2,.9,.25,1) both}
 @keyframes gira{from{transform:rotate(-200deg) scale(.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.sombrinha{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.folia{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.folia svg{position:absolute;top:0;left:0;will-change:transform}
 .listras{display:block;height:18px;background:linear-gradient(var(--vermelho) 0 33.3%,var(--amarelo) 33.3% 66.6%,var(--verde) 66.6%)}
 
 /* condições */
@@ -428,6 +431,34 @@ textarea{resize:vertical;min-height:60px}
   const pressiona = (sel, alvo) => document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === alvo));
   document.querySelectorAll('.chip[data-p]').forEach(c => c.onclick = () => { faixa = c.dataset.p; pressiona('.chip[data-p]', c); render(); });
   $('#showSold').onchange = render; $('#ordem').onchange = render;
+
+  // surpresa: tocar na sombrinha faz ela girar e chover serpentina
+  let folia = false;
+  $('.sombrinha').addEventListener('click', e => {
+    if (folia) return; folia = true;
+    const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    e.currentTarget.animate([{ transform: 'rotate(-12deg)' }, { transform: 'rotate(1068deg)' }], { duration: calmo ? 600 : 2200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (calmo) { setTimeout(() => folia = false, 700); return; }
+    const cores = ['#e4252f', '#ffc81a', '#0b9a55', '#12348f', '#ffffff'];
+    const box = document.createElement('div'); box.className = 'folia'; box.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(box);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let fim = 0;
+    for (let i = 0; i < 70; i++) {
+      const cor = cores[i % cores.length], fita = i % 4 !== 0, h = fita ? rnd(70, 150) : 14;
+      const ondas = Math.round(h / 30);
+      box.insertAdjacentHTML('beforeend', fita
+        ? `<svg width="26" height="${h}" viewBox="0 0 26 ${h}"><path d="M13 3 q 14 15 0 30${' t 0 30'.repeat(Math.max(0, ondas - 1))}" fill="none" stroke="${cor}" stroke-width="5" stroke-linecap="round"${cor === '#ffffff' ? ' style="filter:drop-shadow(0 0 1px #0f1f4d)"' : ''}/></svg>`
+        : `<svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="${cor}" stroke="#0f1f4d" stroke-width="${cor === '#ffffff' ? 1 : 0}"/></svg>`);
+      const x = rnd(0, innerWidth - 26), desvio = rnd(-90, 90), giro = rnd(-200, 200);
+      const dur = rnd(2400, 4600), atraso = rnd(0, 1100);
+      fim = Math.max(fim, dur + atraso);
+      box.lastElementChild.animate(
+        [{ transform: `translate(${x}px,-170px) rotate(0deg)` }, { transform: `translate(${x + desvio}px,${innerHeight + 60}px) rotate(${giro}deg)` }],
+        { duration: dur, delay: atraso, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'both' });
+    }
+    setTimeout(() => { box.remove(); folia = false; }, fim + 100);
+  });
 
   async function load() {
     let db;
