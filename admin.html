@@ -14,7 +14,7 @@
 html,body{margin:0}
 [hidden]{display:none!important}
 body{background:var(--neutro);color:var(--tinta);font:16px/1.45 Figtree,system-ui,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 120px}
 header{background:var(--azul);color:#fff;padding:18px 0;border-bottom:6px solid var(--amarelo)}
 header .wrap{padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font:400 24px/1.1 "Bowlby One",sans-serif;margin:0}
@@ -23,33 +23,39 @@ header a{color:#fff;font-size:14px;font-weight:600}
 .login{max-width:360px;margin:56px auto 0;background:#fff;border:2px solid var(--tinta);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .login h2{margin:0;font-size:19px}
 .login p{margin:0;font-size:14px;color:var(--cinza)}
-input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:10px 12px;background:#fff;width:100%;min-width:0}
+input[type=text],input[type=password],input[type=search],input:not([type]),select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:10px 12px;background:#fff;width:100%;min-width:0}
 .btn{appearance:none;border:2px solid var(--tinta);border-radius:10px;padding:10px 14px;font:700 15px Figtree,sans-serif;cursor:pointer;background:var(--azul);color:#fff}
+.btn.claro{background:#fff;color:var(--tinta)}
 .btn[disabled]{opacity:.55;cursor:default}
 .msg{font-size:14px;padding:10px 12px;border-radius:10px;margin:0}
 .msg.err{background:#fde4e4;color:#a3161e}
-.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px;position:sticky;top:0;background:var(--neutro);padding:10px 0;z-index:2}
 .barra input{flex:1;min-width:180px;font-weight:500}
-.barra span{font-size:14px;color:var(--cinza);font-weight:600}
-.grupo{font:400 22px/1.1 "Bowlby One",sans-serif;margin:26px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--tinta);scroll-margin-top:84px}
-.grupo small{font:700 14px Figtree,sans-serif;color:var(--cinza)}
-.grupo.disponivel{color:var(--verde)} .grupo.reservado{color:#a36b00} .grupo.vendido{color:#6b7087}
-.barra{position:sticky;top:0;background:var(--neutro);padding:10px 0;z-index:2}
 #resumo{display:flex;flex-wrap:wrap;gap:6px}
 .pula{font:700 13.5px Figtree,sans-serif;text-decoration:none;border:2px solid var(--tinta);border-radius:999px;padding:4px 11px;color:#fff}
 .pula.disponivel{background:var(--verde)} .pula.reservado{background:var(--amarelo);color:var(--tinta)} .pula.vendido{background:#8b90a3}
+.grupo{font:400 22px/1.1 "Bowlby One",sans-serif;margin:26px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--tinta);scroll-margin-top:84px}
+.grupo small{font:700 14px Figtree,sans-serif;color:var(--cinza)}
+.grupo.disponivel{color:var(--verde)} .grupo.reservado{color:#a36b00} .grupo.vendido{color:#6b7087}
 .item{background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:center}
 .item img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--neutro)}
 .item h3{margin:0;font-size:15.5px;line-height:1.25}
 .item small{color:var(--cinza);font-size:13px}
-.campos{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr auto;gap:8px;align-items:end}
+.campos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
 .campos label{font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:3px;min-width:0}
+.campos .nota-l{grid-column:1/-1}
+.campos .pago{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;font-size:14.5px;cursor:pointer}
+.pago input{width:20px;height:20px;accent-color:var(--verde)}
 .item.vendido{border-color:#8b90a3}
 .item.mudou{border-color:var(--vermelho);box-shadow:4px 4px 0 var(--amarelo)}
-.nota{grid-column:1/-1;font-size:13px;margin:0;color:#8a5a00}
-.ok{grid-column:1/-1;font-size:13px;margin:0;color:#06653a;font-weight:700}
+.aviso{grid-column:1/-1;font-size:13px;margin:0;color:#8a5a00}
 .falha{grid-column:1/-1;font-size:13px;margin:0;color:#a3161e;font-weight:700}
-@media (max-width:520px){.campos{grid-template-columns:1fr 1fr}.campos .btn{grid-column:1/-1}}
+.salvar{position:fixed;left:0;right:0;bottom:0;background:var(--tinta);color:#fff;padding:12px 16px;z-index:3;border-top:4px solid var(--amarelo)}
+.salvar div{max-width:828px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.salvar span{font-weight:700}
+.salvar .btn{background:var(--verde);border-color:#fff}
+.salvar .btn.claro{background:transparent;color:#fff}
+.feito{background:#dff5e8;color:#06653a;font-weight:700;padding:10px 12px;border-radius:10px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -68,92 +74,124 @@ input,select{font:600 16px Figtree,sans-serif;color:var(--tinta);border:2px soli
       <input id="busca" type="search" placeholder="Buscar item" aria-label="Buscar item">
       <nav id="resumo" aria-label="Ir para"></nav>
     </div>
+    <div id="feito" aria-live="polite"></div>
     <div id="lista"></div>
   </section>
 </div>
+
+<div class="salvar" id="salvar" hidden><div>
+  <span id="pend"></span>
+  <span style="display:flex;gap:8px"><button class="btn claro" id="descartar" type="button">Descartar</button><button class="btn" id="salvarTudo" type="button">Salvar tudo</button></span>
+</div></div>
 
 <script>
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ROTULO = { disponivel: 'Disponível', reservado: 'Reservado', vendido: 'Vendido' };
-  let API = '', PIN = '', ITEMS = [], ADM = {}, RES = {};
+  // PEND guarda o que foi mexido e ainda não foi salvo: { itemId: { status, preco, nota, pago } }
+  let API = '', PIN = '', ITEMS = [], ADM = {}, RES = {}, PEND = {}, ERROS = {};
 
   async function chama(extra) {
     const r = await fetch(API, { method: 'POST', body: JSON.stringify({ acao: 'admin', pin: PIN, ...extra }) });
     const j = await r.json();
-    // o backend antigo (sem admin) responde a esse pedido como se fosse uma reserva
     if (j.ok && !j.itens) throw new Error('O serviço do bazar ainda não tem a parte de admin publicada.');
     if (!j.ok) throw new Error(j.erro || 'Não foi possível concluir.');
     ADM = j.itens || {}; RES = j.reservas || {};
     return j;
   }
 
-  // estado em vigor no site: ajuste do admin primeiro, depois o items.json
-  const atual = it => {
+  // como o item está salvo e aparece no site: ajuste do admin primeiro, depois o items.json;
+  // reserva ativa na planilha também conta como reservado
+  const salvo = it => {
     const o = ADM[it.id] || {};
-    return { status: o.status || (it.status === 'vendido' ? 'vendido' : 'disponivel'), preco: o.preco != null ? o.preco : (it.preco ?? '') };
+    const st = o.status || (it.status === 'vendido' ? 'vendido' : 'disponivel');
+    return {
+      status: st === 'vendido' ? 'vendido' : (st === 'reservado' || (RES[it.id] || 0) > 0) ? 'reservado' : 'disponivel',
+      preco: String(o.preco != null ? o.preco : (it.preco ?? '')).replace('.', ','),
+      nota: o.nota || '', pago: !!o.pago
+    };
   };
-
-  // como o item aparece no site: reserva ativa na planilha também conta como reservado
-  const noSiteDe = it => {
-    const st = atual(it).status;
-    return st === 'vendido' ? 'vendido' : (st === 'reservado' || (RES[it.id] || 0) > 0) ? 'reservado' : 'disponivel';
-  };
+  const emTela = it => PEND[it.id] || salvo(it);
 
   function linha(it) {
-    const a = atual(it), n = RES[it.id] || 0;
-    const noSite = noSiteDe(it);
-    return `<div class="item ${noSite === 'vendido' ? 'vendido' : ''}" data-id="${esc(it.id)}" data-nome="${esc(it.nome.toLowerCase())}">
+    const s = salvo(it), v = emTela(it), n = RES[it.id] || 0;
+    return `<div class="item ${s.status === 'vendido' ? 'vendido' : ''} ${PEND[it.id] ? 'mudou' : ''}" data-id="${esc(it.id)}">
       <img src="${esc((it.fotos || [])[0] || 'assets/img/sem-foto.svg')}" alt="" loading="lazy">
-      <div><h3>${esc(it.nome)}</h3><small>No site: ${ROTULO[noSite]}${n ? `, ${n} ${n > 1 ? 'reservas ativas' : 'reserva ativa'} na planilha` : ''}</small></div>
+      <div><h3>${esc(it.nome)}</h3><small>No site: ${ROTULO[s.status]}${n ? `, ${n} ${n > 1 ? 'reservas ativas' : 'reserva ativa'} na planilha` : ''}</small></div>
       <div class="campos">
-        <label>Status<select name="status">${Object.keys(ROTULO).map(k => `<option value="${k}" ${k === noSite ? 'selected' : ''}>${ROTULO[k]}</option>`).join('')}</select></label>
-        <label>Preço (R$)<input name="preco" inputmode="decimal" value="${esc(String(a.preco).replace('.', ','))}" placeholder="sem preço"></label>
-        <button class="btn" type="button">Salvar</button>
+        <label>Status<select name="status">${Object.keys(ROTULO).map(k => `<option value="${k}" ${k === v.status ? 'selected' : ''}>${ROTULO[k]}</option>`).join('')}</select></label>
+        <label>Preço (R$)<input name="preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="sem preço"></label>
+        <label class="nota-l">Nota, só você vê (para quem foi, combinado)<input name="nota" maxlength="300" value="${esc(v.nota)}" placeholder="Ex.: Stefany, retira dia 10"></label>
+        <label class="pago"><input type="checkbox" name="pago" ${v.pago ? 'checked' : ''}> Já foi pago</label>
       </div>
+      ${v.status === 'disponivel' && s.status !== 'disponivel' && n > 0 ? `<p class="aviso">Ao salvar como disponível, ${n > 1 ? `as ${n} reservas ativas deste item serão canceladas` : 'a reserva ativa deste item será cancelada'} na planilha.</p>` : ''}
+      ${ERROS[it.id] ? `<p class="falha">${esc(ERROS[it.id])}</p>` : ''}
     </div>`;
+  }
+
+  function barra() {
+    const n = Object.keys(PEND).length;
+    $('#salvar').hidden = !n;
+    $('#pend').textContent = n === 1 ? '1 item alterado' : `${n} itens alterados`;
   }
 
   function desenha() {
     const q = $('#busca').value.trim().toLowerCase();
     const lista = ITEMS.filter(it => !q || it.nome.toLowerCase().includes(q)).sort((x, y) => x.nome.localeCompare(y.nome));
-    const total = k => ITEMS.filter(it => noSiteDe(it) === k).length;
     $('#lista').innerHTML = Object.keys(ROTULO).map(k => {
-      const its = lista.filter(it => noSiteDe(it) === k);
+      const its = lista.filter(it => salvo(it).status === k);
       if (!its.length) return '';
       return `<h2 class="grupo ${k}" id="g-${k}">${ROTULO[k]} <small>${its.length}</small></h2>${its.map(linha).join('')}`;
     }).join('') || '<p>Nenhum item com esse nome.</p>';
-    $('#resumo').innerHTML = Object.keys(ROTULO).map(k => `<a class="pula ${k}" href="#g-${k}">${ROTULO[k]}: ${total(k)}</a>`).join('');
+    $('#resumo').innerHTML = Object.keys(ROTULO).map(k => `<a class="pula ${k}" href="#g-${k}">${ROTULO[k]}: ${ITEMS.filter(it => salvo(it).status === k).length}</a>`).join('');
+    barra();
   }
 
-  $('#lista').addEventListener('input', e => {
+  function mexeu(e) {
     const box = e.target.closest('.item'); if (!box) return;
-    box.classList.add('mudou');
-    box.querySelectorAll('.nota,.ok,.falha').forEach(x => x.remove());
-    const n = RES[box.dataset.id] || 0;
-    if (box.querySelector('[name=status]').value === 'disponivel' && n > 0)
-      box.insertAdjacentHTML('beforeend', `<p class="nota">Ao salvar como disponível, ${n > 1 ? `as ${n} reservas ativas deste item serão canceladas` : 'a reserva ativa deste item será cancelada'} na planilha.</p>`);
-  });
+    const id = box.dataset.id, it = ITEMS.find(x => x.id === id), s = salvo(it);
+    const v = {
+      status: box.querySelector('[name=status]').value, preco: box.querySelector('[name=preco]').value.trim(),
+      nota: box.querySelector('[name=nota]').value.trim(), pago: box.querySelector('[name=pago]').checked
+    };
+    if (v.status === s.status && v.preco === s.preco && v.nota === s.nota && v.pago === s.pago) delete PEND[id]; else PEND[id] = v;
+    delete ERROS[id]; $('#feito').innerHTML = '';
+    box.classList.toggle('mudou', !!PEND[id]);
+    box.querySelectorAll('.aviso,.falha').forEach(x => x.remove());
+    const n = RES[id] || 0;
+    if (v.status === 'disponivel' && s.status !== 'disponivel' && n > 0)
+      box.insertAdjacentHTML('beforeend', `<p class="aviso">Ao salvar como disponível, ${n > 1 ? `as ${n} reservas ativas deste item serão canceladas` : 'a reserva ativa deste item será cancelada'} na planilha.</p>`);
+    barra();
+  }
+  $('#lista').addEventListener('input', mexeu);
+  $('#lista').addEventListener('change', mexeu);
 
-  $('#lista').addEventListener('click', async e => {
-    const btn = e.target.closest('button'); if (!btn) return;
-    const box = btn.closest('.item'), id = box.dataset.id;
-    const status = box.querySelector('[name=status]').value;
-    const bruto = box.querySelector('[name=preco]').value.trim().replace(/\./g, '').replace(',', '.');
-    box.querySelectorAll('.nota,.ok,.falha').forEach(x => x.remove());
-    if (bruto !== '' && !(Number(bruto) >= 0)) { box.insertAdjacentHTML('beforeend', '<p class="falha">Preço inválido. Use só números, como 250 ou 249,90.</p>'); return; }
+  $('#descartar').onclick = () => { PEND = {}; ERROS = {}; desenha(); };
+
+  $('#salvarTudo').onclick = async e => {
+    const btn = e.target, ids = Object.keys(PEND); ERROS = {};
+    const itens = ids.map(id => {
+      const v = PEND[id], bruto = v.preco.replace(/\./g, '').replace(',', '.');
+      if (bruto !== '' && !(Number(bruto) >= 0)) ERROS[id] = 'Preço inválido. Use só números, como 250 ou 249,90.';
+      return { itemId: id, status: v.status, preco: bruto === '' ? '' : Number(bruto), nota: v.nota, pago: v.pago };
+    });
+    if (Object.keys(ERROS).length) {
+      desenha();
+      const primeiro = document.querySelector('.item .falha'); if (primeiro) primeiro.closest('.item').scrollIntoView({ block: 'center' });
+      return;
+    }
     btn.disabled = true; btn.textContent = 'Salvando…';
     try {
-      await chama({ op: 'salvar', itemId: id, status, preco: bruto === '' ? '' : Number(bruto) });
-      desenha();
-      const novo = document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
-      if (novo) novo.insertAdjacentHTML('beforeend', '<p class="ok">Salvo. O site já mostra a mudança.</p>');
+      await chama({ op: 'salvar', itens });
+      PEND = {}; desenha();
+      $('#feito').innerHTML = `<p class="feito">${ids.length === 1 ? '1 item salvo' : ids.length + ' itens salvos'}. O site já mostra as mudanças.</p>`;
     } catch (err) {
-      btn.disabled = false; btn.textContent = 'Salvar';
-      box.insertAdjacentHTML('beforeend', `<p class="falha">${esc(/fetch|JSON|network/i.test(err.message) ? 'Falha de conexão. Tente de novo.' : err.message)}</p>`);
+      $('#feito').innerHTML = `<p class="msg err">${esc(/fetch|JSON|network/i.test(err.message) ? 'Falha de conexão. Nada foi salvo, tente de novo.' : err.message)}</p>`;
+      scrollTo({ top: 0 });
     }
-  });
+    btn.disabled = false; btn.textContent = 'Salvar tudo';
+  };
 
   $('#busca').addEventListener('input', desenha);
 
